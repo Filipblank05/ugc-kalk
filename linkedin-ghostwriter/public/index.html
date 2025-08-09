@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinkedIn Ghostwriter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="container">
+    <div class="brand">
+      <div class="logo">✍️</div>
+      <div>
+        <h1>LinkedIn Ghostwriter</h1>
+        <p class="subtitle">Get LinkedIn post ideas and ready-to-publish drafts in seconds.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Step 1: Welcome -->
+    <section id="welcome" class="card step active">
+      <h2>Welcome</h2>
+      <p>Generate 5 unique post ideas and full drafts tailored to your audience, tone, and goals. Finish in under 2 minutes.</p>
+      <button id="startBtn" class="btn primary">Start</button>
+    </section>
+
+    <!-- Step 2: Form -->
+    <section id="formStep" class="card step">
+      <h2>Your Details</h2>
+      <form id="detailsForm" class="grid">
+        <label>
+          <span>Industry / Niche</span>
+          <input name="industry" type="text" placeholder="e.g., SaaS, Healthcare, Fintech" required />
+        </label>
+        <label>
+          <span>Target audience</span>
+          <input name="targetAudience" type="text" placeholder="e.g., B2B founders, HR leaders" required />
+        </label>
+        <label>
+          <span>Main LinkedIn goal</span>
+          <select name="goal" required>
+            <option value="Leads">Leads</option>
+            <option value="Authority">Authority</option>
+            <option value="Networking">Networking</option>
+            <option value="Hiring">Hiring</option>
+          </select>
+        </label>
+        <label>
+          <span>Preferred tone</span>
+          <select name="tone" required>
+            <option>Professional</option>
+            <option>Friendly</option>
+            <option>Bold</option>
+            <option>Humorous</option>
+          </select>
+        </label>
+        <label>
+          <span>Experience level</span>
+          <select name="experienceLevel" required>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Expert</option>
+          </select>
+        </label>
+        <label class="full">
+          <span>Optional: Specific topic or keyword</span>
+          <input name="topic" type="text" placeholder="e.g., onboarding, AI in marketing" />
+        </label>
+        <div class="actions">
+          <button type="button" class="btn" id="backToWelcome">Back</button>
+          <button type="submit" class="btn primary" id="generateBtn">Generate</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 3: Output -->
+    <section id="outputStep" class="card step">
+      <div class="output-header">
+        <h2>Your Posts</h2>
+        <div class="output-actions">
+          <button class="btn" id="editToggle">Toggle Edit</button>
+          <button class="btn" id="regenerateBtn">Regenerate with new angles</button>
+        </div>
+      </div>
+      <div id="loader" class="loader hidden">Generating…</div>
+      <div id="results" class="results"></div>
+      <div class="actions">
+        <button class="btn" id="backToForm">Back</button>
+        <button class="btn primary" id="saveAllBtn">Save all as favorites</button>
+      </div>
+
+      <details class="favorites">
+        <summary>Favorites</summary>
+        <div id="favoritesList" class="results compact"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>Pro tip: Edit the drafts inline, copy with one click, and save favorites for later.</small>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
